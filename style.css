@@ -1,0 +1,349 @@
+/* HelpMeTap — öffentliche Website, Design v2 „Abendlicht" (Spezifikation: DESIGN.md,
+   visuelle Vorlage: docs/mockups/2026-07-10-website-b.html) */
+
+:root {
+  /* Bühne (dunkles Petrol, Abendlicht) */
+  --stage-hi: #143B3D;
+  --stage-lo: #0A1E1F;
+  --card:     #1A4547;
+  --linie:    rgba(244,203,168,0.20);
+
+  /* Schrift */
+  --ink:      #F5EFE2;
+  --ink-soft: #D8D2C0;
+
+  /* Kupfer — nur Wärme & Nebenakzente */
+  --kupfer:      #F4CBA8;
+  --kupfer-glut: #D98A5F;
+
+  /* Lichtinsel GRÜN = Vertrauensanker (Hauptaktion) */
+  --gruen:     #7FE8A4;
+  --gruen-ink: #06251B;
+
+  /* Lichtinsel ROT = nur STOPP */
+  --rot:     #FF8F7C;
+  --rot-ink: #330B05;
+
+  /* Bernstein — nur „schaut zu" */
+  --amber:       #F2C687;
+  --streifen-bg: #332617;
+
+  --geraet: #12100D;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Atkinson Hyperlegible', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 120% 42% at 50% -6%, rgba(217,138,95,0.16), transparent 62%),
+    linear-gradient(180deg, var(--stage-hi) 0%, var(--stage-lo) 100%);
+  min-height: 100vh;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+.seite { max-width: 1160px; margin: 0 auto; }
+
+/* Sichtbarer Tastatur-Fokus auf dunkler Bühne */
+a:focus-visible {
+  outline: 3px solid var(--kupfer);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+:target { scroll-margin-top: 16px; }
+
+/* Kopf */
+.kopf {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px;
+  padding: 26px 48px 22px;
+}
+.marke {
+  display: flex; align-items: center; gap: 11px;
+  font-family: 'Fraunces', serif; font-weight: 700; font-size: 27px;
+  color: var(--ink); text-decoration: none;
+}
+.marke img, .marke-klein img { flex: none; border-radius: 24%; }
+.navi { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+.navi a {
+  /* --ink statt --ink-soft: hält 7:1 auch am hellsten Punkt der Kupfer-Glut */
+  color: var(--ink); text-decoration: none; font-size: 18px; font-weight: 700;
+  border-bottom: 2px solid transparent; padding-bottom: 2px;
+}
+.navi a:hover { color: var(--ink); border-bottom-color: var(--kupfer-glut); }
+.navi .navi-cta {
+  border: 1px solid var(--linie); color: var(--kupfer);
+  padding: 9px 18px; border-radius: 999px; border-bottom-width: 1px;
+}
+.navi .navi-cta:hover { color: var(--kupfer); border-color: var(--kupfer-glut); }
+
+
+/* Hero */
+.hero {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 44px 56px;
+  padding: 54px 48px 72px;
+}
+.hero-text { flex: 1 1 460px; min-width: 0; }
+.hero h1 {
+  font-family: 'Fraunces', serif; font-weight: 600; font-size: 55px;
+  line-height: 1.1; margin: 0; color: var(--ink);
+}
+.hero h1 .glut { color: var(--kupfer); }
+.hero .unter {
+  font-size: 21px; line-height: 1.55; color: var(--ink-soft);
+  margin: 20px 0 0; max-width: 58ch;
+}
+.cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 13px;
+  margin-top: 34px; padding: 20px 32px; border-radius: 24px;
+  background: var(--gruen); color: var(--gruen-ink);
+  font-size: 21px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 0 44px rgba(127,232,164,0.30), 0 10px 26px rgba(0,0,0,0.45),
+              inset 0 2px 0 rgba(255,255,255,0.38), inset 0 -3px 0 rgba(6,37,27,0.18);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 56px rgba(127,232,164,0.42), 0 14px 30px rgba(0,0,0,0.5),
+              inset 0 2px 0 rgba(255,255,255,0.38), inset 0 -3px 0 rgba(6,37,27,0.18);
+}
+.cta svg { flex: none; }
+/* Hauptweg (grün) und Nebenweg nebeneinander */
+.wege { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 34px; }
+.wege .cta { margin-top: 0; }
+.zweit {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 19px 28px; border-radius: 24px; border: 1px solid var(--kupfer-glut);
+  color: var(--ink); font-size: 21px; font-weight: 700; text-decoration: none;
+}
+.zweit:hover { border-color: var(--kupfer); color: var(--kupfer); }
+.hero-note { margin: 18px 0 0; font-size: 16px; color: var(--ink-soft); }
+
+/* Hero-Visual: Mini-Telefon mit Schaut-zu-Streifen */
+.hero-visual { flex: 0 1 auto; margin: 0 auto; }
+.mini-cap {
+  text-align: center; font-size: 16px; font-weight: 700; color: var(--kupfer);
+  letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 12px;
+}
+.mini-tel {
+  background: var(--geraet); border-radius: 34px; padding: 8px;
+  box-shadow: 0 24px 50px rgba(0,0,0,0.5), 0 3px 10px rgba(0,0,0,0.4),
+              inset 0 1px 0 rgba(244,203,168,0.10);
+}
+.mini-schirm {
+  width: 226px; height: 408px; border-radius: 27px; overflow: hidden;
+  position: relative; display: flex; flex-direction: column;
+  padding: 44px 14px 14px;
+  background:
+    radial-gradient(ellipse 120% 42% at 50% -6%, rgba(217,138,95,0.16), transparent 62%),
+    linear-gradient(180deg, var(--stage-hi) 0%, var(--stage-lo) 100%);
+}
+.mini-streifen {
+  position: absolute; top: 0; left: 0; right: 0; height: 30px;
+  background: var(--streifen-bg);
+  border-bottom: 1px solid rgba(242,198,135,0.30);
+  display: flex; align-items: center; gap: 6px; padding: 0 8px 0 10px;
+}
+.mini-streifen .punkt {
+  width: 7px; height: 7px; border-radius: 50%; flex: none;
+  background: var(--amber); box-shadow: 0 0 8px rgba(242,198,135,0.8);
+  animation: puls 2.6s ease-in-out infinite;
+}
+.mini-streifen svg { color: var(--amber); flex: none; }
+.mini-streifen .wer {
+  font-size: 11px; font-weight: 700; color: var(--amber); flex: 1; white-space: nowrap;
+}
+.mini-stopp-pille {
+  flex: none; border-radius: 999px; background: var(--rot); color: var(--rot-ink);
+  font-size: 10px; font-weight: 700; padding: 3px 9px; letter-spacing: 0.04em;
+  box-shadow: 0 0 10px rgba(255,143,124,0.4);
+}
+.mini-ring {
+  width: 64px; height: 64px; border-radius: 50%; margin: 16px auto 12px;
+  background: linear-gradient(150deg, var(--kupfer) 0%, var(--kupfer-glut) 55%, #8F4E2E 100%);
+  padding: 3px; flex: none;
+  box-shadow: 0 0 22px rgba(217,138,95,0.38), 0 4px 12px rgba(0,0,0,0.45);
+}
+.mini-ring b {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #1E5052, #123234 78%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-weight: 700; font-size: 27px; color: var(--kupfer);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.45);
+}
+.mini-schirm h3 {
+  font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px;
+  line-height: 1.2; text-align: center; margin: 0 6px; color: var(--ink);
+}
+.mini-status {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 10px; font-size: 11.5px; color: var(--ink-soft);
+}
+.mini-status .punkt-rot {
+  width: 8px; height: 8px; border-radius: 50%; flex: none;
+  background: var(--rot); box-shadow: 0 0 8px rgba(255,143,124,0.85);
+  animation: puls 2.6s ease-in-out infinite;
+}
+.mini-held-rot {
+  margin-top: auto; min-height: 52px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  background: var(--rot); color: var(--rot-ink);
+  font-size: 14px; font-weight: 700;
+  box-shadow: 0 0 20px rgba(255,143,124,0.34), 0 5px 12px rgba(0,0,0,0.5),
+              inset 0 1px 0 rgba(255,255,255,0.34), inset 0 -2px 0 rgba(51,11,5,0.18);
+}
+@keyframes puls { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* Abschnitte allgemein */
+.block { padding: 56px 48px; }
+.block h2 {
+  font-family: 'Fraunces', serif; font-weight: 600; font-size: 38px;
+  line-height: 1.15; margin: 0; color: var(--ink);
+}
+.block .einleitung {
+  font-size: 20px; line-height: 1.5; color: var(--ink-soft);
+  margin: 16px 0 0; max-width: 62ch;
+}
+
+/* Karten-Grundrezept */
+.karte {
+  background: var(--card); border: 1px solid var(--linie); border-radius: 20px;
+  padding: 26px 24px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,203,168,0.10);
+}
+
+/* So funktioniert's: 3 Schritte */
+.schritte {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px; margin-top: 36px;
+}
+.schritt-nr {
+  width: 54px; height: 54px; border-radius: 50%; padding: 3px;
+  background: linear-gradient(150deg, var(--kupfer) 0%, var(--kupfer-glut) 55%, #8F4E2E 100%);
+  box-shadow: 0 0 18px rgba(217,138,95,0.3), 0 4px 10px rgba(0,0,0,0.4);
+}
+.schritt-nr b {
+  width: 100%; height: 100%; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #1E5052, #123234 78%);
+  font-family: 'Fraunces', serif; font-weight: 700; font-size: 25px; color: var(--kupfer);
+}
+.schritt h3 {
+  font-family: 'Fraunces', serif; font-weight: 600; font-size: 24px;
+  line-height: 1.2; margin: 18px 0 0; color: var(--ink);
+}
+.schritt p { font-size: 18px; line-height: 1.5; color: var(--ink-soft); margin: 12px 0 0; }
+
+/* Wer braucht was: zwei Rollen */
+.rollen {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px; margin-top: 36px;
+}
+.rolle { display: flex; flex-direction: column; align-items: flex-start; }
+.rolle h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 25px; margin: 0; color: var(--ink); }
+.rolle p { font-size: 19px; line-height: 1.5; color: var(--ink-soft); margin: 12px 0 0; }
+.rolle .cta { margin-top: 24px; }
+
+/* Sicherheit */
+.punkte {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 28px 30px; margin-top: 36px; padding: 32px 30px;
+}
+.punkt-item { display: flex; align-items: flex-start; gap: 14px; }
+.punkt-chip {
+  width: 46px; height: 46px; border-radius: 14px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: #123234; border: 1px solid var(--linie); color: var(--kupfer);
+}
+.punkt-chip.chip-rot {
+  background: rgba(255,143,124,0.14); border-color: rgba(255,143,124,0.35); color: var(--rot);
+}
+.punkt-item h3 { font-size: 20px; font-weight: 700; margin: 2px 0 0; color: var(--ink); }
+.punkt-item p { font-size: 17px; line-height: 1.45; color: var(--ink-soft); margin: 6px 0 0; }
+
+/* Ehrlicher Stand statt Store-Knopf: App ist noch im Familien-Test */
+.status-chip {
+  background: #0E2A2B; border: 1px solid var(--linie); border-radius: 16px;
+  padding: 16px 20px;
+}
+.rolle .status-chip { font-size: 18px; color: var(--ink); margin-top: 20px; }
+
+/* Fußzeile */
+.fuss {
+  border-top: 1px solid var(--linie);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px;
+  padding: 30px 48px 42px;
+}
+.fuss .marke-klein { display: flex; align-items: center; gap: 10px; font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px; color: var(--ink); }
+.fuss .motto { font-size: 16px; color: var(--ink-soft); margin: 0; }
+.fuss nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.fuss nav a {
+  color: var(--ink-soft); font-size: 16px; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.fuss nav a:hover { color: var(--ink); }
+.fuss .hinweis { flex-basis: 100%; font-size: 16px; color: var(--ink-soft); margin: 0; }
+
+/* Impressum (Platzhalter-Seite) */
+.impressum { padding: 40px 48px 96px; max-width: 760px; }
+.impressum h1 {
+  font-family: 'Fraunces', serif; font-weight: 600; font-size: 44px;
+  line-height: 1.1; margin: 0; color: var(--ink);
+}
+.impressum p { font-size: 20px; line-height: 1.55; color: var(--ink-soft); margin: 20px 0 0; }
+.textlink {
+  color: var(--ink); font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.textlink:hover { color: var(--kupfer); }
+
+/* Schmale Viewports: Kernlayout stapelt von selbst (flex-wrap/auto-fit),
+   hier nur Typo und Abstände nachziehen */
+/* Reicht die Breite nicht für eine Zeile, bleiben nur Logo und „Anmelden": Die Seite ist kurz,
+   der Rest steht direkt darunter */
+@media (max-width: 880px) {
+  .navi a:not(.navi-cta) { display: none; }
+}
+@media (max-width: 640px) {
+  .kopf { padding: 20px 22px 16px; gap: 12px; }
+  .marke { font-size: 23px; gap: 9px; }
+  .marke img { width: 38px; height: 38px; }
+  .navi .navi-cta { font-size: 17px; padding: 9px 15px; }
+  .hero { padding: 38px 22px 52px; gap: 36px; }
+  .hero h1 { font-size: 35px; }
+  .hero .unter { font-size: 19px; }
+  .cta { width: 100%; font-size: 20px; padding: 18px 20px; }
+  .block { padding: 44px 22px; }
+  .block h2 { font-size: 29px; }
+  .punkte { padding: 26px 20px; }
+  .zweit { width: 100%; font-size: 20px; padding: 17px 20px; }
+  .fuss { padding: 26px 22px 36px; }
+  .fuss nav { margin-left: 0; }
+  .impressum { padding: 32px 22px 72px; }
+  .impressum h1 { font-size: clamp(24px, 8vw, 34px); } /* „Datenschutzerklärung" muss in eine Zeile passen */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mini-streifen .punkt, .mini-status .punkt-rot { animation: none; }
+  .cta { transition: none; }
+  .cta:hover { transform: none; }
+}
+
+/* Textseiten (Datenschutz, Konto löschen, Impressum): Zwischentitel, Listen, offene Stellen */
+.impressum h2 {
+  font-family: 'Fraunces', serif; font-weight: 600; font-size: 28px;
+  line-height: 1.2; margin: 44px 0 0; color: var(--ink);
+}
+.impressum h3 { font-size: 21px; font-weight: 700; margin: 26px 0 0; color: var(--ink); }
+.impressum h3 + p { margin-top: 8px; }
+.impressum ul, .impressum ol { margin: 14px 0 0; padding-left: 26px; }
+.impressum li { font-size: 20px; line-height: 1.55; color: var(--ink-soft); margin: 8px 0 0; }
+.impressum strong { color: var(--ink); }
+/* Was vor dem Veröffentlichen noch einzutragen oder zu prüfen ist. Darf online nie zu sehen sein:
+   grep -c "BITTE " website/*.html muss überall 0 ergeben. */
+.platzhalter { background: var(--amber); color: var(--streifen-bg); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+@media (max-width: 640px) {
+  .impressum h2 { font-size: 24px; margin-top: 36px; }
+}
